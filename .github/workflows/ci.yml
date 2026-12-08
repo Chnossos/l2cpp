@@ -7,58 +7,36 @@ on:
 
 jobs:
   build:
-    name: ${{ matrix.name }}
+    name: ${{ matrix.name }} (${{ matrix.build_type }})
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
       matrix:
+        build_type: [Release, Debug]
         include:
-          # - name: GCC 15
-          #   os: ubuntu-26.04
-          - name: MSVC 14.52
+          - name: MSVC 19.5
             os: windows-2025
+            conan-profile: profiles/msvc-195
 
     steps:
       - uses: actions/checkout@v6
 
-      # - uses: actions/setup-python@v6
-      #   with:
-      #     python-version: "3.14"
-
       - name: Install Conan
-        run: |
-          pip install "conan>2,<3"
+        run: pip install "conan>2,<3"
 
-      - name: Setup Conan profile
-        run: conan profile detect
-
-      # ---------- Linux / GCC 15 ----------
-      # - name: Set up GCC 15
-      #   if: runner.os == 'Linux'
-      #   run: |
-      #     sudo apt-get update
-      #     sudo apt-get install -y gcc-15 g++-15 ninja-build cmake
-      #     echo "CC=gcc-15" >> "$GITHUB_ENV"
-      #     echo "CXX=g++-15" >> "$GITHUB_ENV"
-      #     g++-15 --version
-
-      # ---------- Windows / MSVC 14.52 ----------
-      # - name: Set up MSVC 14.52
-      #   if: runner.os == 'Windows'
-      #   uses: ilammy/msvc-dev-cmd@v1
-      #   with:
-      #     arch: x64
-      #     toolset: "14.52"
-
-      # ---------- Common ----------
       - name: Install dependencies
-        shell: bash
-        run: conan install -s compiler.cppstd=23 -s build_type=Release -o '*:shared=False' -b missing
+        run: >
+          conan install
+          --profile:all "${{ matrix.conan-profile }}"
+          --settings    build_type="${{ matrix.build_type }}"
+          --options     '*:shared=False'
+          --build       missing
 
       - name: Configure
-        shell: bash
         run: cmake --preset conan-default
 
       - name: Build
         shell: bash
-        run: cmake --build --preset conan-release --parallel
+        env:
+          BUILD_TYPE: ${{ matrix.build_type }}
+        run: cmake --build --preset conan-${BUILD_TYPE,,}
