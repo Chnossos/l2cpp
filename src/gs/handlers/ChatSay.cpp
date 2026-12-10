@@ -7,6 +7,8 @@
 #include <gs/handlers/_Common.hpp>
 #include <gs/network/packets/server/chat/ChatSayPacket.hpp>
 
+#include <boost/predef/os.h>
+
 using Network::Packets::Server::ChatSayPacket;
 
 DEFINE_PACKET_HANDLER(ChatSay)
@@ -20,8 +22,10 @@ DEFINE_PACKET_HANDLER(ChatSay)
     if (type == ChatType::Whisper)
         reader >> recipient;
 
+#if BOOST_OS_WINDOWS
     SPDLOG_DEBUG(L"Player said ('{}'){}: “{}”",
                  std::to_underlying(type), recipient.empty() ? L"" : std::format(L" (to '{}')", recipient), msg);
+#endif
 
     auto const & c = *player.currentCharacter();
     if (recipient.empty())

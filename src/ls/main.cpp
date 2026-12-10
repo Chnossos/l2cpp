@@ -16,8 +16,9 @@
 #include <ls/network/OpCodes.hpp>
 
 // Third-party includes
-#include <boost/asio/signal_set.hpp>
 #include <boost/asio/ip/tcp.hpp>
+#include <boost/asio/signal_set.hpp>
+#include <list>
 #include <openssl/rand.h>
 #include <spdlog/spdlog.h>
 

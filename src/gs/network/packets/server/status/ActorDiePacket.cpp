@@ -30,7 +30,7 @@ ActorDiePacket::ActorDiePacket(Actor const & actor)
     : Packet(0x06, "ActorDie")
 {
     if (actor.type() == ActorType::Character)
-        ::write(*this, actor, true, true, true, true, false, true);
+        write(*this, actor, true, true, true, true, false, true);
     else
-        ::write(*this, actor, false, false, false, false, false, false);
+        write(*this, actor, false, false, false, false, false, false);
 }

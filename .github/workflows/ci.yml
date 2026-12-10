@@ -12,11 +12,15 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
+        name: ["MSVC 19.5", "GCC 15"]
         build_type: [Release, Debug]
         include:
           - name: MSVC 19.5
             os: windows-2025
             conan-profile: profiles/msvc-195
+          - name: GCC 15
+            os: ubuntu-26.04
+            conan-profile: profiles/gcc-15
 
     steps:
       - uses: actions/checkout@v6

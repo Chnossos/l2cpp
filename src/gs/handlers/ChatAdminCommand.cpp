@@ -1,8 +1,6 @@
 /// @author    Chnossos
 /// @date      Created on 2026-03-10
 
-#pragma once
-
 // Project includes
 #include <gs/game/World.hpp>
 #include <gs/game/actions/SocialAction.hpp>

@@ -76,7 +76,9 @@ DEFINE_PACKET_HANDLER(CharacterCreate) try
     else
     {
         result = CharacterCreationResult::InvalidName;
+#if BOOST_OS_WINDOWS
         SPDLOG_TRACE(L"Player attempted to name their new character '{}' which breaks naming rules", params.name);
+#endif
     }
 
     player.connection().send(CharacterCreatePacket{result});

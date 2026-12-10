@@ -3,7 +3,7 @@ project(login_server)
 add_executable(${PROJECT_NAME})
 
 find_package(OpenSSL REQUIRED COMPONENTS Crypto)
-target_link_libraries(${PROJECT_NAME} PRIVATE ${CMAKE_PROJECT_NAME}-common OpenSSL::Crypto)
+target_link_libraries(${PROJECT_NAME} PRIVATE common OpenSSL::Crypto)
 
 set_property(SOURCE main.cpp APPEND PROPERTY
     COMPILE_DEFINITIONS
@@ -15,21 +15,6 @@ set_property(SOURCE main.cpp APPEND PROPERTY
         L2CPP_VERSION_TWEAK=${CMAKE_PROJECT_VERSION_TWEAK}
 )
 
-target_sources(${PROJECT_NAME}
-    PRIVATE
-        $<TARGET_OBJECTS:${CMAKE_PROJECT_NAME}-common>
-    PRIVATE
-        main.cpp
-        Constants.hpp
-        Orm.cpp
-        Orm.hpp
-        network/Connection.cpp
-        network/Connection.hpp
-        network/OpCodes.hpp
-        crypto/Blowfish.cpp
-        crypto/Blowfish.hpp
-        crypto/Checksum.cpp
-        crypto/Checksum.hpp
-        crypto/Rsa.cpp
-        crypto/Rsa.hpp
-)
+file(GLOB_RECURSE SOURCES "*.cpp")
+file(GLOB_RECURSE HEADERS "*.hpp")
+target_sources(${PROJECT_NAME} PRIVATE $<TARGET_OBJECTS:common> ${SOURCES} ${HEADERS})
