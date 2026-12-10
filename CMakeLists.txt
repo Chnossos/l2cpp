@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 4.2)
 
-project(l2cpp VERSION 0.34.0.1 LANGUAGES CXX)
+project(l2cpp VERSION 0.34.1 LANGUAGES CXX)
 
 # Set as cache so that values are overridable from outside (command line, toolchain…)
 set(CACHE{CMAKE_CXX_EXTENSIONS} TYPE BOOL   HELP "Use non-standard compiler extensions" VALUE OFF)

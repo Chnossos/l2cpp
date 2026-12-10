@@ -9,6 +9,14 @@ In no particular order:
 - Move static data from files to database;
 - Skill usage prerequisites + effects conditions.
 
+## [0.34.1] - 2026-12-10
+### Added
+- Linux CI builds (WIP: code compiles but can't serve any client in current state because `sizeof(wchar_t) != 2`)
+
+### Improved
+- C++ standard and extensions options are now user-overridable
+- No more old CMake policies thanks to `CMakeConfigDeps`
+
 ## [0.34.0.1] - 2026-12-10
 ### Added
 - Github workflow for Release and Debug builds (no deploy for now)
