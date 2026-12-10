@@ -18,7 +18,7 @@ namespace Orm
 struct SpawnPoint
 {
     using Chance = u8;
-    std::vector<std::pair<Position, Chance>> possiblePositions;
+    std::vector<std::pair<Position, Chance>> possiblePositions{};
     NpcTemplateId                            npcTemplateId   = 0;
     ClockDuration                            respawnDuration = ClockDuration::zero();
     ClockDuration                            respawnWindow   = ClockDuration::zero();

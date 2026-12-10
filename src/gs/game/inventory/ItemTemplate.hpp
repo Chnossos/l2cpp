@@ -13,8 +13,8 @@
 
 struct ItemTemplate
 {
-    u32          id = 0;
-    std::string  name;
+    u32          id       = 0;
+    std::string  name{};
     ItemCategory category = ItemCategory::Unknown;
     ItemGrade    grade    = ItemGrade::None;
     GearSlot     gearSlot = GearSlot::None;

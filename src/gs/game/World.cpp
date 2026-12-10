@@ -432,7 +432,7 @@ void World::distributeLoot(Loot const & loot, DamageDealtTable const & attackerD
 {
     std::map<StatValue, Ref<Character>> participants;
 
-    for (auto const [id, dmg] : attackerDamageAmounts)
+    for (auto const & [id, dmg] : attackerDamageAmounts)
     {
         if (auto const c = character(id))
             participants.try_emplace(dmg, c);
