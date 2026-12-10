@@ -9,6 +9,12 @@ In no particular order:
 - Move static data from files to database;
 - Skill usage prerequisites + effects conditions.
 
+## [0.34.2] - 2026-12-10
+### Fixed
+- PoissonGenerator dependency wrongly got its file header comment rewritten
+- Syntax error in CMake conditional resulting in no GCC flags being passed and MSVC build failing to configure
+- Fixed most warnings on Linux
+
 ## [0.34.1] - 2026-12-10
 ### Added
 - Linux CI builds (WIP: code compiles but can't serve any client in current state because `sizeof(wchar_t) != 2`)
