@@ -5,6 +5,7 @@
 
 #ifndef fire
 # define fire
+#include <list>
 #endif
 
 // C++ includes
