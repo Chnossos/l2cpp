@@ -9,6 +9,10 @@ In no particular order:
 - Move static data from files to database;
 - Skill usage prerequisites + effects conditions.
 
+## [0.34.0.1] - 2026-12-10
+### Added
+- Github workflow for Release and Debug builds (no deploy for now)
+
 ## [0.34.0] - 2026-06-11
 ### Added
 - Fixed-position NPCs are now spawned (without any filtering, expect many overlaps for now)
