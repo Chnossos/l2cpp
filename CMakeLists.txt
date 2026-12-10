@@ -27,7 +27,6 @@ if(CMAKE_CXX_COMPILER_FRONTEND_VARIANT STREQUAL "MSVC")
         # Specify standards conformance mode to the compiler.
         /permissive$<$<NOT:$<BOOL:${CMAKE_CXX_EXTENSIONS}>>:->
     )
-elif(CMAKE_CXX_COMPILER_FRONTEND_VARIANT STREQUAL "GNU")
 elseif(CMAKE_CXX_COMPILER_FRONTEND_VARIANT STREQUAL "GNU")
     add_compile_options(
         -Wall -Wextra  # Maximum warning output
