@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 4.2)
 
-project(l2cpp VERSION 0.34.2.1 LANGUAGES CXX)
+project(l2cpp VERSION 0.34.2.2 LANGUAGES CXX)
 
 # Set as cache so that values are overridable from outside (command line, toolchain…)
 set(CACHE{CMAKE_CXX_EXTENSIONS} TYPE BOOL   HELP "Use non-standard compiler extensions" VALUE OFF)
@@ -27,7 +27,6 @@ if(CMAKE_CXX_COMPILER_FRONTEND_VARIANT STREQUAL "MSVC")
         # Specify standards conformance mode to the compiler.
         /permissive$<$<NOT:$<BOOL:${CMAKE_CXX_EXTENSIONS}>>:->
     )
-elif(CMAKE_CXX_COMPILER_FRONTEND_VARIANT STREQUAL "GNU")
 elseif(CMAKE_CXX_COMPILER_FRONTEND_VARIANT STREQUAL "GNU")
     add_compile_options(
         -Wall -Wextra  # Maximum warning output

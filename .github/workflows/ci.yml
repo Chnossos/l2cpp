@@ -31,8 +31,8 @@ jobs:
       - name: Install dependencies
         run: >
           conan install
-          --profile:all "${{ matrix.conan-profile }}"
-          --settings    build_type="${{ matrix.build_type }}"
+          --profile:all ${{ matrix.conan-profile }}
+          --settings    build_type=${{ matrix.build_type }}
           --options     '*:shared=False'
           --build       missing
 
