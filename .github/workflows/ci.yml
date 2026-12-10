@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [master, fix/windows-ci]
+    branches: [master]
   pull_request:
 
 jobs:

@@ -9,6 +9,10 @@ In no particular order:
 - Move static data from files to database;
 - Skill usage prerequisites + effects conditions.
 
+## [0.34.2.2] - 2026-12-10
+### Fixed
+- CI was broken for Windows (because of `Ninja Multi-Config` + leftover in `CMakeLists.txt`)
+
 ## [0.34.2.1] - 2026-12-10
 ### Fixed
 - CI activation branch was `main` instead of `master`
