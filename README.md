@@ -1,5 +1,7 @@
 # l2cpp
 
+[![CI](https://github.com/Chnossos/l2cpp/actions/workflows/ci.yml/badge.svg)](https://github.com/Chnossos/l2cpp/actions/workflows/ci.yml)
+
 [Lineage 2, Chronicle 4: Scions of Destiny][4] C++23 emulation servers.
 
 This is my latest passion project. I've been wanting to do this since I was 15, and here I am 16 years later with enough programming skills to do this on my own.

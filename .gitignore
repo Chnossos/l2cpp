@@ -1,11 +1,11 @@
-/.*
-!.gitignore
+.*
+!.git*
 
 # CMake
 CMakeUserPresets.json
-*.cmake
 
 # Build artifacts
-build
+build/
 
-data/*
+# Data are not versionned yet
+data/
