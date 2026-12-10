@@ -12,7 +12,7 @@
 
 struct CharacterCreationParameters
 {
-    std::wstring name;
+    std::wstring name{};
     Race         race{};
     Sex          sex{};
     Profession   startingProfession{}, profession = startingProfession;

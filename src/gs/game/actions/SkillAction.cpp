@@ -32,14 +32,15 @@ using Utils::Target::isValidTarget;
 struct SkillAction::Impl
 {
     SkillTemplate const &       skill;
-    bool                        forceAttack, castingStarted = false;
+    bool                        forceAttack;
+    bool                        castingStarted       = false;
     ClockDuration               castingElapsed       = ClockDuration::zero();
     ClockDuration               castingDuration      = ClockDuration::zero();
     ClockDuration               notifyTargetsTrigger = ClockDuration::zero();
-    std::optional<GameObjectId> targetId;
-    ActorState                  previousState;
+    std::optional<GameObjectId> targetId{};
+    ActorState                  previousState{};
 
-    std::unordered_map<EffectTargetType, std::vector<Ref<Actor>>> targets;
+    std::unordered_map<EffectTargetType, std::vector<Ref<Actor>>> targets{};
 };
 
 template class Pimpl<SkillAction::Impl>;
@@ -48,7 +49,7 @@ template class Pimpl<SkillAction::Impl>;
 
 SkillAction::SkillAction(Actor & performer, SkillTemplate const & skill, bool const forceAttack)
     : Action(ActionType::Skill, performer)
-    , _impl(skill, forceAttack)
+    , _impl{skill, forceAttack}
 {
     L2CPP_B_ASSERT(isAnyOf(_impl->skill.operatingType(), Active, Toggle),
                    "Unsupported skill oeprating type '{}'", std::to_underlying(_impl->skill.operatingType()));

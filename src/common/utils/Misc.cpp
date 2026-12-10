@@ -16,7 +16,7 @@ std::string Utils::hexdump(void const * const ptr, size_t const size)
     {
         result.reserve(size / 16 * maxLineWidth + (size % 16 ? maxLineWidth : 0));
 
-        auto const buf = static_cast<unsigned char const * const>(ptr);
+        auto const buf = static_cast<unsigned char const *>(ptr);
         for (size_t i = 0; i < size; i += 16)
         {
             result += std::format("{:06X}: ", i);
