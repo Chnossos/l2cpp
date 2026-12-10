@@ -5,6 +5,3 @@ compiler=msvc
 compiler.cppstd=23
 compiler.runtime=dynamic
 compiler.version=195
-
-[conf]
-tools.cmake.cmaketoolchain:generator=Ninja Multi-Config
