@@ -71,6 +71,7 @@ template class Pimpl<Application::Impl>;
 bool Application::Impl::load() const try
 {
     SPDLOG_INFO("Initializing database…");
+    std::shared_ptr<void> const dbGuard{nullptr, [](void *) { Database::destroy(); } };
     Database::init({
         // Order is significant
         "sql/professions.sql",

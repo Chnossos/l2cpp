@@ -18,6 +18,7 @@ class Database
 public:
     static void init(std::vector<std::filesystem::path> const & files);
     static auto instance() -> SQLite::Database &;
+    static void destroy();
 };
 
 namespace Utils::Sql
