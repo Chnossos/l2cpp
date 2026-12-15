@@ -21,8 +21,7 @@ int main(int const argc, char const * const argv[])
     SPDLOG_INFO("Starting {} version {}", L2CPP_SUBPROJECT_NAME, L2CPP_VERSION);
 
     {
-        // std::locale const currentLocale(getCurrentLocale());
-        std::locale const currentLocale("en-UK");
+        std::locale const currentLocale{getCurrentLocale()};
         std::locale::global(currentLocale);
         SPDLOG_TRACE("Current locale: {}", currentLocale.name().c_str());
     }
