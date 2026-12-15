@@ -1896,6 +1896,7 @@ INSERT INTO npc_spawn_territories VALUES
 ('lyonn09_2015_19'          ),
 ('lyonn09_2015_20'          ),
 ('oren_t20_14_018'          ),
+('lyonn09_2014_13'          ),
 ('lyonn09_2014_19'          ),
 ('lyonn09_2014_20'          ),
 ('lyonn09_2014_21'          ),
