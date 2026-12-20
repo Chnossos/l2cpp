@@ -7,7 +7,7 @@
 #include <common/details/Pimpl.hpp> // IWYU pragma: keep
 
 // Third-party
-#include <utf8cpp/utf8.h>
+#include <utf8cpp/utf8/cpp20.h>
 
 // C++ includes
 #include <vector>
