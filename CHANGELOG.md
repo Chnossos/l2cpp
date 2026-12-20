@@ -9,6 +9,10 @@ In no particular order:
 - Move static data from files to database;
 - Skill usage prerequisites + effects conditions.
 
+## [0.35.0] - 2026-12-20
+### Added
+- Corpse duration is done for monsters
+
 ## [0.34.3] - 2026-12-20
 ### Fixed
 - `wchar_t` has been entirely replaced with `char16_t`, which means the project is now **fully supported on Linux** (yay)
