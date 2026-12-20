@@ -13,5 +13,5 @@ namespace Network::Packets::Server { struct ChatNpcSayPacket; }
 
 struct Network::Packets::Server::ChatNpcSayPacket final : public Network::Packet
 {
-    ChatNpcSayPacket(Actor const & emitter, ChatType type, std::wstring_view const & message);
+    ChatNpcSayPacket(Actor const & emitter, ChatType, std::string_view const & message);
 };

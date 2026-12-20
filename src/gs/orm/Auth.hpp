@@ -8,5 +8,5 @@
 
 namespace Orm
 {
-    auto fetchAccountId(std::wstring_view accountName) -> std::optional<AccountId>;
+    auto fetchAccountId(std::string_view accountName) -> std::optional<AccountId>;
 }

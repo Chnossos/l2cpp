@@ -84,10 +84,10 @@ void Connection::Impl::close()
     {
         boost::system::error_code ec;
         if (socket.shutdown(socket.shutdown_both, ec); ec)
-            SPDLOG_ERROR("shutdown error '{}' ({}): {}", ec.category().name(), ec.value(), ec.message());
+            SPDLOG_ERROR("shutdown error ({}:{}): {}", ec.category().name(), ec.value(), ec.message());
 
         if (socket.close(ec); ec)
-            SPDLOG_ERROR("close error '{}' ({}): {}", ec.category().name(), ec.value(), ec.message());
+            SPDLOG_ERROR("close error ({}:{}): {}", ec.category().name(), ec.value(), ec.message());
 
         if (closedHandler)
             closedHandler();

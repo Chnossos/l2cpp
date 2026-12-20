@@ -12,5 +12,5 @@ namespace Network::Packets::Server { struct ChatSayPacket; }
 
 struct Network::Packets::Server::ChatSayPacket final : public Network::Packet
 {
-    ChatSayPacket(u32 senderId, std::wstring_view sender, ChatType type, std::wstring_view message);
+    ChatSayPacket(u32 senderId, std::string_view sender, ChatType, std::string_view message);
 };

@@ -9,6 +9,10 @@ In no particular order:
 - Move static data from files to database;
 - Skill usage prerequisites + effects conditions.
 
+## [0.34.3] - 2026-12-20
+### Fixed
+- `wchar_t` has been entirely replaced with `char16_t`, which means the project is now **fully supported on Linux** (yay)
+
 ## [0.34.2.2] - 2026-12-10
 ### Fixed
 - CI was broken for Windows (because of `Ninja Multi-Config` + leftover in `CMakeLists.txt`)

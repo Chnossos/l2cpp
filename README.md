@@ -1,16 +1,16 @@
 # l2cpp
 
-[![CI](https://github.com/Chnossos/l2cpp/actions/workflows/ci.yml/badge.svg)](https://github.com/Chnossos/l2cpp/actions/workflows/ci.yml)
+[![Windows+Linux CI](https://github.com/Chnossos/l2cpp/actions/workflows/ci.yml/badge.svg)](https://github.com/Chnossos/l2cpp/actions/workflows/ci.yml)
 
 [Lineage 2, Chronicle 4: Scions of Destiny][4] C++23 emulation servers.
 
 This is my latest passion project. I've been wanting to do this since I was 15, and here I am 16 years later with enough programming skills to do this on my own.
 
-Even though I never played C4 (began on Interlude), I'm targeting this one because the game is less big and the protocol is slightly easier. I'd love to support more protocols in the future.
+Even though I never played C4 (began on Interlude), I'm targeting this one because the game is less big, the protocol is slightly easier, and the data are closest to retail. I'd love to support more protocols in the future.
 
 ## The goal
 
-Go fast (but not too fast) and break things. YAGNI. Implement game design patterns I've studied years ago. Don't be too clever but have fun implementing and testing. DO **NOT** USE MULTIPLE THREADS. Leverage async code instead.
+**No AI**. Go fast (but not too fast) and break things. YAGNI. Implement game design patterns I've studied years ago. Don't be too clever but have fun implementing and testing. No multiple threads for now, leverage async code and the game loop instead.
 
 ## Future releases
 
@@ -21,7 +21,7 @@ See the _Unrealeased_ section of [CHANGELOG.md](CHANGELOG.md)
 If it's not in the list, it's probably not implemented, or very (very) partially implemented. Here's what's been done so far:
 
 **Core**
-- [x] Packet creation, reading and sending;
+- [x] Packet reading/writing;
 - [x] Auth & Game protocols encryption/decryption;
 - [x] Exception stack handling.
 
@@ -231,25 +231,29 @@ If it's not in the list, it's probably not implemented, or very (very) partially
 ## How to build
 
 I develop with the following environment:
- - Windows 11
- - Visual Studio Build Tools 2026
- - CMake 4.2 (required for VS 2026 generator)
- - Conan (latest as of 2026-04-12)
- - Ninja (latest as of 2026-04-12)
+ - Windows 11 / Ubuntu 26
+ - Visual Studio Build Tools 2026 / GCC 15
+ - CMake 4.2+ (required for VS 2026 generator)
+ - Ninja (latest as of 2026-12-20)
+ - Conan (latest as of 2026-12-20)
 
 ```shell
 git clone https://github.com/Chnossos/l2cpp.git && cd l2cpp
-conan install -b missing -c tools.cmake.cmaketoolchain:generator="Ninja Multi-Config"
+# Windows
+conan install -pr profiles/msvc-195 -b missing
+# Linux
+conan install -pr profiles/gcc-15 -b missing
+# then…
 cmake --preset conan-default
-cmake --build build --preset conan-release # or conan-debug
+cmake --build build --preset conan-release
 ```
 
 ## How to run
 
 1. Download a game client supporting protocol 656
 2. Build the project
-3. Start a login server from the project root
-4. Start a game server from the project root
+3. Start a login server from the project root (e.g. `./build/src/ls/Release/login_server`)
+4. Start a game server from the project root (e.g. `./build/src/gs/Release/game_server`)
 5. Use the client to log in, and voilà!
 
 ## Credits
@@ -257,7 +261,6 @@ cmake --build build --preset conan-release # or conan-debug
 [l2auth][1], [L2jMobius][3] and [L2JLisvus][5].
 
 [1]: https://github.com/Ruk33/l2auth
-[2]: https://github.com/Ruk33
 [3]: https://gitlab.com/MobiusDevelopment/L2J_Mobius/
 [4]: https://legacy-lineage2.com/news/chronicle4_01.html
 [5]: https://gitlab.com/TheDnR/l2j-lisvus

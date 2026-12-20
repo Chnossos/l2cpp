@@ -63,7 +63,7 @@ try
     while (query.executeStep())
     {
         auto & c = *previews.emplace_back(std::make_unique<Character>());
-        c.setName(Utils::toWideString(query.getColumn("name").getString()));
+        c.setName(query.getColumn("name").getString());
 
         auto & a = c.appearance();
         a.setStartingProfession(static_cast<Profession>(query.getColumn("starting_profession").getUInt()));
@@ -134,7 +134,7 @@ void Orm::createCharacter(AccountId const accountId, Character & c) try
         )
     )");
     query.bind(":account_id",          accountId);
-    query.bind(":name",                Utils::toString(c.name()));
+    query.bind(":name",                std::string{c.name()});
     query.bind(":starting_profession", std::to_underlying(c.appearance().startingProfession()));
     query.bind(":sex",                 std::to_underlying(c.appearance().sex()));
     query.bind(":hair_style",          c.appearance().hairStyle());
@@ -176,7 +176,7 @@ catch (SQLite::Exception const & e)
     L2CPP_THROW(e.getErrorCode(), "SQL error '{}'", e.what());
 }
 
-void Orm::selectCharacter(AccountId const accountId, std::wstring_view const selectedCharName)
+void Orm::selectCharacter(AccountId const accountId, std::string_view const selectedCharName)
 try
 {
     SQLite::Transaction tr(Database::instance());
@@ -200,7 +200,7 @@ try
         WHERE
             character_id = (SELECT id FROM characters WHERE name = :name LIMIT 1)
     )");
-    query.bind(":name", Utils::toString(selectedCharName));
+    query.bind(":name", std::string{selectedCharName});
     L2CPP_F_ASSERT([&] { query.exec(); }, "Failed to select character");
 
     tr.commit();
@@ -210,7 +210,7 @@ catch (SQLite::Exception const & e)
     L2CPP_THROW(e.getErrorCode(), "SQL error '{}'", e.what());
 }
 
-void Orm::deleteCharacter(std::wstring_view const charName)
+void Orm::deleteCharacter(std::string_view const charName)
 try
 {
     SQLite::Statement query(Database::instance(), R"(
@@ -219,7 +219,7 @@ try
         WHERE
             id = (SELECT id FROM characters WHERE name = :name LIMIT 1)
     )");
-    query.bind(":name", Utils::toString(charName));
+    query.bind(":name", std::string{charName});
     L2CPP_F_ASSERT([&] { query.exec(); }, "Failed to delete character");
 }
 catch (SQLite::Exception const & e)

@@ -5,8 +5,7 @@
 
 // Project includes
 #include <common/core/Exception.hpp>
-// ReSharper disable once CppUnusedIncludeDirective
-#include <common/details/Pimpl.hpp>
+#include <common/details/Pimpl.hpp> // IWYU pragma: keep
 #include <gs/game/World.hpp>
 #include <gs/game/actor/Character.hpp>
 #include <gs/network/Connection.hpp>
@@ -15,7 +14,7 @@ struct Player::Impl
 {
     Network::Connection conn;
     AccountId           id;
-    std::wstring        accountName;
+    std::string         accountName;
     u32                 playOk1;
 
     OptRef<Character> currentCharacter;
@@ -47,12 +46,12 @@ auto Player::connection() const -> Network::Connection const & { return _impl->c
 
 auto Player::currentCharacter() -> OptRef<Character> { return _impl->currentCharacter;  }
 
-auto Player::accountName() const -> std::wstring_view { return _impl->accountName; }
-auto Player::playOk1()     const -> u32               { return _impl->playOk1;     }
+auto Player::accountName() const -> std::string_view { return _impl->accountName; }
+auto Player::playOk1()     const -> u32              { return _impl->playOk1;     }
 
-void Player::setAccountId(AccountId const id)      { _impl->id = id;                           }
-void Player::setAccountName(std::wstring userName) { _impl->accountName = std::move(userName); }
-void Player::setPlayOk1(u32 const playOk1)         { _impl->playOk1 = playOk1;                 }
+void Player::setAccountId(AccountId const id)     { _impl->id = id;                           }
+void Player::setAccountName(std::string userName) { _impl->accountName = std::move(userName); }
+void Player::setPlayOk1(u32 const playOk1)        { _impl->playOk1 = playOk1;                 }
 
 void Player::setCurrentCharacter(Character & c)
 {

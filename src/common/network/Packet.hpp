@@ -57,6 +57,7 @@ public:
     /// Appends a span of bytes to the packet.
     /// @warning Appending to a finalized packet won't work!
     Packet & operator<<(std::span<byte const>);
+    Packet & operator<<(std::string_view);
 
     /// Allows to append any "basic" type as bytes to the packet.
     template<typename T> requires std::integral<T> || std::floating_point<T> || std::is_enum_v<T>
@@ -69,10 +70,9 @@ public:
     }
 
     /// Appends a contiguous array of integrals to the packet.
-    template<typename T, size_t N> requires (!std::is_same_v<T, byte> && std::integral<T> || std::floating_point<T>)
-    Packet & operator<<(std::array<T, N> const & a)  {return append(a.data(),   a.size()   * sizeof(T));               }
-    Packet & operator<<(std::string_view const str)  {return append(str.data(), str.size() * sizeof(char))    <<  '\0';}
-    Packet & operator<<(std::wstring_view const str) {return append(str.data(), str.size() * sizeof(wchar_t)) << L'\0';}
+    template<typename T, size_t N>
+    requires (!std::is_same_v<T, byte> && (std::integral<T> || std::floating_point<T>))
+    Packet & operator<<(std::array<T, N> const & a) {return append(a.data(), a.size() * sizeof(T)); }
 
     template<typename Rep, typename Period>
     Packet & operator<<(std::chrono::duration<Rep, Period> const & d) { return *this << static_cast<u32>(d.count()); }
@@ -110,8 +110,9 @@ private:
     Pimpl<Impl> _impl;
 };
 
-template<typename T> requires std::is_class_v<T>
-Network::Packet & operator<<(Network::Packet && p, T const & t)
+template<typename T>
+requires std::is_class_v<T>
+auto operator<<(Network::Packet && p, T const & t) -> Network::Packet &
 {
     return p << t;
 }

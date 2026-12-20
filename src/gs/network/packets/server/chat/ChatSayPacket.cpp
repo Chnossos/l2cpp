@@ -5,8 +5,12 @@
 
 using Network::Packets::Server::ChatSayPacket;
 
-ChatSayPacket::ChatSayPacket(u32 const senderId,  std::wstring_view const sender,
-                             ChatType const type, std::wstring_view const message)
+ChatSayPacket::ChatSayPacket(
+    u32              const senderId,
+    std::string_view const sender,
+    ChatType         const type,
+    std::string_view const message
+)
     : Packet(0x4a, "ChatSay")
 {
     *this

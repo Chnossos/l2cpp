@@ -19,7 +19,7 @@ namespace Network::Packets::Server { class ChatSystemSayPacket; }
 class Network::Packets::Server::ChatSystemSayPacket final : public Packet
 {
 public:
-    explicit ChatSystemSayPacket(SystemMessageId messageId);
+    explicit ChatSystemSayPacket(SystemMessageId);
 
 public:
     template<class T> requires std::is_base_of_v<SystemMessageArgument, T>
@@ -41,18 +41,13 @@ private:
 };
 
 template<class T> requires std::is_base_of_v<SystemMessageArgument, T>
-Network::Packets::Server::ChatSystemSayPacket & operator<<(Network::Packets::Server::ChatSystemSayPacket & p, T && arg) {
+Network::Packets::Server::ChatSystemSayPacket & operator<<(Network::Packets::Server::ChatSystemSayPacket & p, T && arg)
+{
     return p.appendArg(std::forward<T>(arg));
 }
 
 inline Network::Packets::Server::ChatSystemSayPacket & operator<<(Network::Packets::Server::ChatSystemSayPacket & p,
                                                                   std::string const & arg)
-{
-    return p.appendArg(SysMsgArg::Text{Utils::toWideString(arg)});
-}
-
-inline Network::Packets::Server::ChatSystemSayPacket & operator<<(Network::Packets::Server::ChatSystemSayPacket & p,
-                                                                  std::wstring const & arg)
 {
     return p.appendArg(SysMsgArg::Text{arg});
 }

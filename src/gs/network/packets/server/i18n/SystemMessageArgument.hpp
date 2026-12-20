@@ -50,7 +50,7 @@ namespace details
         using Type = details::SystemMessageArgumentImpl<details::SystemMessageArgumentType::Type, ValueType>; \
     }
 
-DECLARE_SYS_MSG_ARG_TYPE(Text,      std::wstring_view);
+DECLARE_SYS_MSG_ARG_TYPE(Text,      std::string_view);
 DECLARE_SYS_MSG_ARG_TYPE(Number,    u32);
 DECLARE_SYS_MSG_ARG_TYPE(NpcName,   u32);
 DECLARE_SYS_MSG_ARG_TYPE(ItemName,  u32);

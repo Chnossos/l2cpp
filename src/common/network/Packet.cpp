@@ -4,7 +4,10 @@
 #include "Packet.hpp"
 
 // Project includes
-#include <common/details/Pimpl.hpp>
+#include <common/details/Pimpl.hpp> // IWYU pragma: keep
+
+// Third-party
+#include <utf8cpp/utf8.h>
 
 // C++ includes
 #include <vector>
@@ -17,11 +20,11 @@ struct Packet::Impl
     PacketOpCode      opCode;
     std::string_view  name;
 
-    Impl(PacketOpCode opCode_, std::string_view name_);
-    Impl(Impl const & other);
+    Impl(PacketOpCode, std::string_view name);
+    Impl(Impl const &);
 
-    void append(std::span<byte const> data);
-    void erase(size_t size);
+    void append(std::span<byte const>);
+    void erase(size_t);
 
 private:
     void writeSize();
@@ -29,10 +32,10 @@ private:
 
 template class Pimpl<Packet::Impl>;
 
-Packet::Impl::Impl(PacketOpCode const opCode_, std::string_view const name_)
+Packet::Impl::Impl(PacketOpCode const opCode, std::string_view const name)
     : buffer(sizeof(PacketHeader))
-    , opCode(opCode_)
-    , name(name_)
+    , opCode(opCode)
+    , name(name)
 {}
 
 Packet::Impl::Impl(Impl const & other)
@@ -86,10 +89,17 @@ auto Packet::bodySize() const -> size_t            { return  _impl->buffer.size(
 
 auto Packet::name() const -> std::string_view { return _impl->name; }
 
-Packet & Packet::operator<<(std::span<byte const> const data)
+auto Packet::operator<<(std::span<byte const> const data) -> Packet &
 {
     _impl->append(data);
     return *this;
+}
+
+auto Packet::operator<<(std::string_view const str) -> Packet &
+{
+    constexpr auto SizeOfValueType = sizeof(std::u16string::value_type);
+    auto const u16Str = utf8::utf8to16(str);
+    return append(u16Str.data(), u16Str.size() * SizeOfValueType + SizeOfValueType);
 }
 
 void Packet::erase(size_t const size)

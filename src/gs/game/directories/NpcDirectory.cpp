@@ -40,11 +40,6 @@ auto NpcDirectory::find(std::string_view const name) -> std::vector<Ref<NpcInfo 
     return result;
 }
 
-auto NpcDirectory::find(std::wstring_view const wName) -> std::vector<Ref<NpcInfo const>>
-{
-    return find(Utils::toString(wName));
-}
-
 auto NpcDirectory::find(size_t const id) -> OptRef<NpcInfo const>
 {
     auto info = npc(id);

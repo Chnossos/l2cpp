@@ -11,7 +11,7 @@ DEFINE_PACKET_HANDLER(Authenticate)
 {
     PacketReader reader(player.connection().readBuffer().subspan(3));
 
-    std::wstring accountName;
+    std::string accountName;
     u32 playOk1, playOk2, loginOk1, loginOk2;
     reader >> accountName >> playOk2 >> playOk1 >> loginOk1 >> loginOk2;
 

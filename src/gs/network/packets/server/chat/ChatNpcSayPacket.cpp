@@ -9,7 +9,7 @@
 
 using Network::Packets::Server::ChatNpcSayPacket;
 
-ChatNpcSayPacket::ChatNpcSayPacket(Actor const & emitter, ChatType type, std::wstring_view const & message)
+ChatNpcSayPacket::ChatNpcSayPacket(Actor const & emitter, ChatType const type, std::string_view const & message)
     : Packet(0x02, "ChatNpcSay")
 {
     L2CPP_B_ASSERT(emitter.type() != ActorType::Character,

@@ -8,13 +8,13 @@ DEFINE_PACKET_HANDLER(ManorList)
 {
     static std::array const manors
     {
-        L"gludio"sv,
-        L"dion"sv,
-        L"giran"sv,
-        L"oren"sv,
-        L"aden"sv,
-        L"innadril"sv,
-        L"goddard"sv,
+        "gludio"sv,
+        "dion"sv,
+        "giran"sv,
+        "oren"sv,
+        "aden"sv,
+        "innadril"sv,
+        "goddard"sv,
     };
 
     Packet p(0x1bfe, "ManorList");
