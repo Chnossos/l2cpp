@@ -240,9 +240,9 @@ I develop with the following environment:
 ```shell
 git clone https://github.com/Chnossos/l2cpp.git && cd l2cpp
 # Windows
-conan install -pr profiles/msvc-195 -b missing
+conan install -pr profiles/msvc-195 -b missing -s build_type=Release
 # Linux
-conan install -pr profiles/gcc-15 -b missing
+conan install -pr profiles/gcc-15 -b missing -s build_type=Release
 # then…
 cmake --preset conan-default
 cmake --build build --preset conan-release
