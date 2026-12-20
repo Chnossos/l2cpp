@@ -7,7 +7,7 @@
 #include <common/utils/Traits.hpp>
 
 // Third-party includes
-#include <utf8cpp/utf8.h>
+#include <utf8cpp/utf8/cpp20.h>
 
 using namespace Network;
 

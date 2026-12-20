@@ -5,6 +5,7 @@
 
 // Project includes
 #include <gs/Typedefs.hpp>
+#include <gs/game/actor/Npc.hpp>
 #include <gs/game/constants/ActorType.hpp>
 
 // C++ includes
@@ -28,6 +29,7 @@ struct NpcInfo
     double xpRate = 1;
     StatValue maxHp = 1, maxMp = 1;
     StatValue hpRegen = 1, mpRegen = 1;
+    ClockDuration corpseDuration;
     u32 xp = 0, sp = 0;
     u8 level = 1;
     bool attackable = false;
@@ -48,11 +50,12 @@ public:
     static auto monsterCount() -> size_t;
     static auto totalCount()   -> size_t;
 
-    static auto find    (std::string_view   name) -> std::vector<Ref<NpcInfo const>>;
-    static auto find    (size_t id) -> OptRef<NpcInfo const>;
-    static auto npc     (size_t id) -> OptRef<NpcInfo const>;
-    static auto monster (size_t id) -> OptRef<NpcInfo const>;
-    static auto maxLevel() -> u32;
+    static auto find    (std::string_view name) -> std::vector<Ref<NpcInfo const>>;
+    static auto find    (Npc const &)           -> NpcInfo const &;
+    static auto find    (size_t id)             -> OptRef<NpcInfo const>;
+    static auto monster (size_t id)             -> OptRef<NpcInfo const>;
+    static auto npc     (size_t id)             -> OptRef<NpcInfo const>;
+    static auto maxLevel()                      -> u32;
 
 private:
     static std::unordered_map<size_t, NpcInfo> _monsters;
