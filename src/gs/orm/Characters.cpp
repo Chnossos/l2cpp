@@ -225,7 +225,7 @@ void Orm::saveCharacter(Character const & c)
     SQLite::Statement idQuery{Database::instance(), R"(
         SELECT id FROM characters WHERE name = :name LIMIT 1
     )"};
-    idQuery.bind(":name", Utils::toString(c.name()));
+    idQuery.bind(":name", std::string{c.name()});
     L2CPP_B_ASSERT(idQuery.executeStep(), "Failed to retrieve character id");
     auto const id = idQuery.getColumn("id").getUInt();
 
@@ -242,7 +242,7 @@ void Orm::saveCharacter(Character const & c)
             id = :character_id
     )");
     query.bind(":character_id", id);
-    query.bind(":title",        Utils::toString(c.title()));
+    query.bind(":title",        std::string{c.title()});
     query.bind(":pos_x",        c.position().x);
     query.bind(":pos_y",        c.position().y);
     query.bind(":pos_z",        c.position().z);
@@ -272,10 +272,10 @@ void Orm::loadCharacter(Character & c)
         LIMIT
             1
     )");
-    query.bind(":name", Utils::toString(c.name()));
+    query.bind(":name", std::string{c.name()});
     L2CPP_B_ASSERT(query.executeStep(), "Failed to load character");
 
-    c.setTitle(Utils::toWideString(query.getColumn("title").getString()));
+    c.setTitle(query.getColumn("title").getString());
     c.setOrientation(static_cast<u16>(query.getColumn("orientation").getInt()));
 
     auto const id = query.getColumn("id").getUInt();

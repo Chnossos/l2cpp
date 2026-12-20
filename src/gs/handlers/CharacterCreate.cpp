@@ -68,7 +68,7 @@ DEFINE_PACKET_HANDLER(CharacterCreate) try
 
     params.position = StartingLocationDirectory::get(params.startingProfession);
 
-    std::wregex const namePattern{LR"([A-Za-z0-9]{1,16})"};
+    std::regex const namePattern{R"([A-Za-z0-9]{1,16})"};
 
     CharacterCreationResult result;
     if (std::regex_match(params.name, namePattern))
@@ -76,9 +76,7 @@ DEFINE_PACKET_HANDLER(CharacterCreate) try
     else
     {
         result = CharacterCreationResult::InvalidName;
-#if BOOST_OS_WINDOWS
-        SPDLOG_TRACE(L"Player attempted to name their new character '{}' which breaks naming rules", params.name);
-#endif
+        SPDLOG_TRACE("Player attempted to name their new character '{}' which breaks naming rules", params.name);
     }
 
     player.connection().send(CharacterCreatePacket{result});

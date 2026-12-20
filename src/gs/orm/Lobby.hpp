@@ -12,6 +12,6 @@ namespace Orm
 {
     auto loadCharacterPreviews(AccountId) -> std::vector<std::unique_ptr<Character>>;
     void createCharacter(AccountId, Character &);
-    void selectCharacter(AccountId, std::wstring_view selectedCharName);
-    void deleteCharacter(std::wstring_view charName);
+    void selectCharacter(AccountId, std::string_view selectedCharName);
+    void deleteCharacter(std::string_view charName);
 }

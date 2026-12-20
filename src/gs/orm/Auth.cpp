@@ -10,14 +10,14 @@
 // Third-party includes
 #include <spdlog/spdlog.h>
 
-auto Orm::fetchAccountId(std::wstring_view const accountName)
+auto Orm::fetchAccountId(std::string_view const accountName)
     -> std::optional<AccountId>
 try
 {
     static SQLite::Statement query(Database::instance(), "SELECT id FROM accounts WHERE name LIKE ?");
     query.reset();
 
-    query.bind(1, Utils::toString(accountName));
+    query.bind(1, std::string{accountName});
 
     return query.executeStep() ? std::optional(query.getColumn(0).getUInt()) : std::nullopt;
 }

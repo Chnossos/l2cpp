@@ -77,7 +77,7 @@ static void addDummy()
         .position           = Position{-83968, 244634, -3500} // Talking Island GK
     });
     d.setPosY(d.position().y + (count++ % 2 ? 35 : -35));
-    d.setName(std::format(L"dummy{}", d.id()));
+    d.setName(std::format("dummy{}", d.id()));
 }
 
 void World::init()
@@ -309,7 +309,7 @@ auto World::addNpc(u32 id, Position const & position) -> OptRef<Npc>
     if (auto const info = NpcDirectory::find(id))
     {
         npc = info->type == ActorType::Npc ? addActor<Npc>(id) : addActor<Monster>(id);
-        npc->setName(Utils::toWideString(info->name));
+        npc->setName(info->name);
         npc->setPosition(position);
 
         npc->appearance().setCollisionHeight(info->collisionHeight);
@@ -317,9 +317,9 @@ auto World::addNpc(u32 id, Position const & position) -> OptRef<Npc>
         npc->status()    .setLevel          (info->level);
 
         if (info->title.empty())
-            npc->setTitle(std::format(L"[{}] Lv. {}", npc->id(), npc->status().level()));
+            npc->setTitle(std::format("[{}] Lv. {}", npc->id(), npc->status().level()));
         else
-            npc->setTitle(Utils::toWideString(info->title));
+            npc->setTitle(info->title);
 
         using enum StatId;
         auto & stats = npc->stats();

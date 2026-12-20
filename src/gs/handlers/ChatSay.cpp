@@ -15,21 +15,19 @@ DEFINE_PACKET_HANDLER(ChatSay)
 {
     PacketReader reader(player.connection().readBuffer().subspan(3));
 
-    std::wstring msg, recipient;
+    std::string msg, recipient;
     ChatType type;
     reader >> msg >> type;
 
     if (type == ChatType::Whisper)
         reader >> recipient;
 
-#if BOOST_OS_WINDOWS
-    SPDLOG_DEBUG(L"Player said ('{}'){}: “{}”",
-                 std::to_underlying(type), recipient.empty() ? L"" : std::format(L" (to '{}')", recipient), msg);
-#endif
+    SPDLOG_DEBUG("Player said ('{}'){}: “{}”",
+                 std::to_underlying(type), recipient.empty() ? "" : std::format(" (to '{}')", recipient), msg);
 
     auto const & c = *player.currentCharacter();
     if (recipient.empty())
         World::broadcast(ChatSayPacket(c.id(), c.name(), type, msg));
     else
-        player.connection().send(ChatSayPacket(c.id(), L"->" + recipient, type, msg));
+        player.connection().send(ChatSayPacket(c.id(), "->" + recipient, type, msg));
 }

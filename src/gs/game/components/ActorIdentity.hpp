@@ -11,9 +11,9 @@
 
 struct ActorIdentity : public Component
 {
-    std::wstring name, title;
+    std::string name, title;
 
-    explicit ActorIdentity(std::wstring name_ = {}, std::wstring title_ = {}) noexcept
-        : name(std::move(name_)), title(std::move(title_))
+    explicit ActorIdentity(std::string name = {}, std::string title = {}) noexcept
+        : name(std::move(name)), title(std::move(title))
     {}
 };

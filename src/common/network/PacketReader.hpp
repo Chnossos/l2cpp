@@ -31,14 +31,6 @@ public:
         return *this;
     }
 
-    template<typename C> requires Utils::Traits::isAnyOf<C, char, wchar_t, char8_t, char16_t, char32_t>
-    PacketReader & operator>>(std::basic_string<C> & str)
-    {
-        str = reinterpret_cast<C const *>(cursor.data());
-        cursor = cursor.subspan(str.size() * sizeof(C) + sizeof(C));
-        return *this;
-    }
-
     template<typename T, size_t N>
     PacketReader & operator>>(std::array<T, N> & arr)
     {
@@ -47,6 +39,8 @@ public:
         cursor = cursor.subspan(data.size());
         return *this;
     }
+
+    PacketReader & operator>>(std::string &);
 
 private:
     std::span<byte const> cursor;

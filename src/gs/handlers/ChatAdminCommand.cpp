@@ -8,7 +8,6 @@
 #include <gs/game/actor/Character.hpp>
 #include <gs/game/actor/Monster.hpp>
 #include <gs/game/components/CharacterStatus.hpp>
-#include <gs/game/components/KnownActors.hpp>
 #include <gs/game/components/PlayerAppearance.hpp>
 #include <gs/game/components/SkillDirectory.hpp>
 #include <gs/game/directories/NpcDirectory.hpp>
@@ -29,21 +28,17 @@
 #include <fstream>
 #include <string_view>
 
-template<typename CharT> requires Utils::Traits::isAnyOf<CharT, char, wchar_t>
-auto toInt(std::basic_string_view<CharT> const & view)
+auto toInt(std::string_view const view)
 {
-    if constexpr (std::is_same_v<CharT, char>)
-        return std::stoi(std::string(view));
-    else
-        return std::stoi(std::wstring(view));
+    return std::stoi(std::string(view));
 }
 
-static std::wstring readWholeFile(std::string_view path)
+static std::string readWholeFile(std::string_view const path)
 {
-    std::wstring content;
-    std::string  asciiContent;
+    std::string content;
+    std::string asciiContent;
 
-    if (std::ifstream file(path.data()); file)
+    if (std::ifstream file{std::string{path}}; file)
     {
         asciiContent.resize(file.seekg(0, std::ios::end).tellg());
         file.seekg(0);
@@ -54,7 +49,7 @@ static std::wstring readWholeFile(std::string_view path)
         constexpr auto fmt = R"(
 <html>
   <body>
-    <font color="BF0000">Failed to open "</font><font color="LEVEL">{}</font><font color="BF0000">".</font>
+    <font color="BF0000">Failed to open "</font><font color="LEVE">{}</font><font color="BF0000">".</font>
   </body>
 </html>
 )";
@@ -72,25 +67,25 @@ DEFINE_PACKET_HANDLER(ChatAdminCommand) try
 {
     PacketReader reader(player.connection().readBuffer().subspan(3));
 
-    std::wstring text;
+    std::string text;
     reader >> text;
 
     auto & c = *player.currentCharacter();
 
     boost::algorithm::trim_right(text);
-    std::vector<std::wstring_view> args;
-    boost::algorithm::split(args, text, boost::algorithm::is_any_of(L" "), boost::token_compress_on);
+    std::vector<std::string_view> args;
+    boost::algorithm::split(args, text, boost::algorithm::is_any_of(" "), boost::token_compress_on);
 
-    if (args[0] == L"/")
+    if (args[0] == "/")
     {
         Packet p(0x0f);
         p
             << 0 // NPC id
-            << std::vformat(readWholeFile("data/test.html"), std::make_wformat_args(text))
+            << std::vformat(readWholeFile("data/test.html"), std::make_format_args(text))
         ;
         player.connection().send(p);
     }
-    else if (args[0] == L"spawn")
+    else if (args[0] == "spawn")
     {
         OptRef<Npc> npc;
 
@@ -110,7 +105,7 @@ DEFINE_PACKET_HANDLER(ChatAdminCommand) try
         {
             ChatSystemSayPacket p{SystemMessageId::_1_2};
             if (args.size() > 1)
-                p << std::format(L"Failed to spawn npc/monster \"{}\":", args[1]);
+                p << std::format("Failed to spawn npc/monster \"{}\":", args[1]);
             else
                 p << std::format("Failed to spawn npc/monster:");
 
@@ -118,49 +113,49 @@ DEFINE_PACKET_HANDLER(ChatAdminCommand) try
             player.connection().send(std::move(p));
         }
     }
-    else if (args[0] == L"learn")
+    else if (args[0] == "learn")
     {
-        std::wstring cmd;
+        std::string cmd;
         SkillId id;
         SkillLevel level = 1;
 
-        std::wistringstream iss(text);
+        std::istringstream iss(text);
         iss >> cmd >> id >> level;
 
         auto & skills = c.skills();
         skills.learn(id, level);
         player.connection().send(SkillListPacket(skills));
     }
-    else if (args[0] == L"char")
+    else if (args[0] == "char")
     {
         auto & d = World::addCharacter({
-            .name               = L"dummy",
+            .name               = "dummy",
             .sex                = Sex::Female,
             .startingProfession = Profession::ElvenMystic,
             .position           = c.position(),
         });
         World::broadcastAround(d, CharacterStatusUpdateBroadcastPacket(d));
     }
-    else if (args[0] == L"xp" || args[0] == L"sp")
+    else if (args[0] == "xp" || args[0] == "sp")
     {
-        std::wistringstream iss(text);
-        std::wstring cmd;
+        std::istringstream iss(text);
+        std::string cmd;
         u32 nbr = 0;
         iss >> cmd >> nbr;
-        if (cmd == L"xp")
+        if (cmd == "xp")
             c.status().setXp(nbr);
         else
             c.status().setSp(nbr);
     }
-    else if (args[0] == L"social")
+    else if (args[0] == "social")
     {
-        std::wistringstream iss(text);
-        std::wstring cmd;
+        std::istringstream iss(text);
+        std::string cmd;
         u32 actionId;
         iss >> cmd >> actionId;
         c.doNext<SocialAction>(static_cast<SocialActionId>(actionId));
     }
-    else if (args[0] == L"goto")
+    else if (args[0] == "goto")
     {
         std::optional<Position> pos;
         TeleportationStyle      style{};

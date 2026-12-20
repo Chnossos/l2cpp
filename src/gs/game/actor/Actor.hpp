@@ -43,8 +43,8 @@ public:
 
 public:
     auto type()     const -> ActorType;
-    auto name()     const -> std::wstring_view;
-    auto title()    const -> std::wstring_view;
+    auto name()     const -> std::string_view;
+    auto title()    const -> std::string_view;
     auto position() const -> Position const &;
     auto team()     const -> Team;
 
@@ -75,8 +75,8 @@ public:
     virtual bool isAttackable() const = 0;
 
 public:
-    void setName(std::wstring name);
-    void setTitle(std::wstring title);
+    void setName(std::string name);
+    void setTitle(std::string title);
     void setPosition(Position const & position);
     void setPosition(s32 x, s32 y, s32 z);
     void setPosX(s32);

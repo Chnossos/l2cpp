@@ -34,26 +34,4 @@ namespace Utils
 
     template<typename T> requires std::floating_point<T>
     auto stringViewTo(std::string_view const str) -> T { return details::stringViewTo<T>(str); }
-
-    inline auto toString(std::wstring_view const wstr) -> std::string
-    {
-        std::string result(wstr.size(), '\0');
-
-        auto const str = reinterpret_cast<byte const *>(wstr.data());
-        for (size_t i = 0; i < wstr.size(); ++i)
-            result[i] = str[i * 2];
-
-        return result;
-    }
-
-    inline auto toWideString(std::string_view const str) -> std::wstring
-    {
-        std::wstring result(str.size(), L'\0');
-
-        auto const wstr = reinterpret_cast<byte *>(result.data());
-        for (size_t i = 0; i < str.size(); ++i)
-            wstr[i * 2] = str[i];
-
-        return result;
-    }
 }

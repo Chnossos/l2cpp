@@ -13,7 +13,6 @@
 #include <gs/game/components/Position.hpp>
 #include <gs/game/components/SkillDirectory.hpp>
 #include <gs/game/components/Stats.hpp>
-#include <gs/network/Connection.hpp>
 #include <gs/network/packets/server/chat/ChatSystemSayPacket.hpp>
 #include <gs/network/packets/server/status/StatsUpdatePacket.hpp>
 
@@ -58,11 +57,11 @@ Actor::~Actor() = default;
 
 bool Actor::operator==(Actor const & other) const { return id() == other.id(); }
 
-auto Actor::type()     const -> ActorType         { return _impl->type;                       }
-auto Actor::name()     const -> std::wstring_view { return component<ActorIdentity>()->name;  }
-auto Actor::title()    const -> std::wstring_view { return component<ActorIdentity>()->title; }
-auto Actor::position() const -> Position const &  { return component<Position>();             }
-auto Actor::team()     const -> Team              { return _impl->team;                       }
+auto Actor::type()     const -> ActorType        { return _impl->type;                       }
+auto Actor::name()     const -> std::string_view { return component<ActorIdentity>()->name;  }
+auto Actor::title()    const -> std::string_view { return component<ActorIdentity>()->title; }
+auto Actor::position() const -> Position const & { return component<Position>();             }
+auto Actor::team()     const -> Team             { return _impl->team;                       }
 
 auto Actor::stats()       -> Stats       & { return *component<Stats>(); }
 auto Actor::stats() const -> Stats const & { return *component<Stats>(); }
@@ -104,8 +103,8 @@ auto Actor::attackerDamageAmounts() const -> DamageDealtTable const & {
 
 // SETTERS -------------------------------------------------------------------------------------------------------------
 
-void Actor::setName (std::wstring name)  { component<ActorIdentity>()->name  = std::move(name);  }
-void Actor::setTitle(std::wstring title) { component<ActorIdentity>()->title = std::move(title); }
+void Actor::setName (std::string name)  { component<ActorIdentity>()->name  = std::move(name);  }
+void Actor::setTitle(std::string title) { component<ActorIdentity>()->title = std::move(title); }
 
 void Actor::setPosition(Position const & position)             { *component<Position>() = position; }
 void Actor::setPosition(s32 const x, s32 const y, s32 const z) { setPosition(Position{x, y, z});    }
@@ -146,7 +145,7 @@ void Actor::takeDamage(OptRef<Actor> emitter, double const amount)
         msg1.appendArg(SysMsgArg::Number{static_cast<u32>(amount)});
         World::send(emitter, std::move(msg1));
 
-        if (emitter != *this)
+        if (*emitter != *this)
         {
             SC::ChatSystemSayPacket msg2{SystemMessageId::_1_HitYouFor_2_Damage};
             msg2.appendName(emitter);

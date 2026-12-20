@@ -12,10 +12,10 @@
 
 struct CharacterCreationParameters
 {
-    std::wstring name{};
-    Race         race{};
-    Sex          sex{};
-    Profession   startingProfession{}, profession = startingProfession;
-    u32          hairStyle{}, hairColor{}, face{};
-    Position     position{};
+    std::string name{};
+    Race        race{};
+    Sex         sex{};
+    Profession  startingProfession{}, profession = startingProfession;
+    u32         hairStyle{}, hairColor{}, face{};
+    Position    position{};
 };

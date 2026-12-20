@@ -28,12 +28,12 @@ public:
 
     auto currentCharacter() -> OptRef<Character>;
 
-    auto accountName()   const -> std::wstring_view;
-    auto playOk1()       const -> u32;
+    auto accountName() const -> std::string_view;
+    auto playOk1()     const -> u32;
 
 public:
     void setAccountId(AccountId);
-    void setAccountName(std::wstring);
+    void setAccountName(std::string);
     void setPlayOk1(u32);
 
     void setCurrentCharacter(Character &);
